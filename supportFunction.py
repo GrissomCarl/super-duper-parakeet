@@ -15,19 +15,17 @@ def generate_random_bytes(numByte: int) -> bytes:
     return os.urandom(numByte)
 
 
-def write_to_file(message: bytes, filename: str, mode='wb') -> int:
+def write_to_file(message, filename: str, mode='w') -> bool:
     """write message to filename returns bytes written"""
-    if mode == 'wb':
-        message = message.encode()
+    noErrors = True
     try:
         with open(filename, mode) as file:
-            bytesWritten = file.write(message)
+          file.write(message)
     except (OSError, TypeError) as e:
         print(e)
-        bytesWritten = 0
-
+        noErrors = False
     finally:
-        return bytesWritten
+        return noErrors
 
 
 def read_from_file(filename: str, mode='r', bytes=-1):
@@ -44,6 +42,14 @@ def read_from_file(filename: str, mode='r', bytes=-1):
         return message
 
 
+def toy_read_write():
+    message = "test message"
+    filename = "testFile.dat"
+    fileContent = read_from_file(filename)
+    numBytes = write_to_file(message, filename)
+    print(f'number of bytes written {numBytes}')
+    fileContent = read_from_file(filename)
+    print(fileContent)
 
 
 
