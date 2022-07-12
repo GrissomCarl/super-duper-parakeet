@@ -19,7 +19,7 @@ def encryption_toy():
       Purpose is to get familiar with AES encryption/decryption API.
   """
   
-  key = os.urandom(16)
+  
   iv = os.urandom(16)
 
   message = b'hello taco breath salad has the world burned down the wold is a scary palace'
@@ -37,3 +37,42 @@ def encryption_toy():
   unpadder = padding.PKCS7(128).unpadder()
   data = unpadder.update(padded_data) + unpadder.finalize()
   print(data)
+
+
+def generate_random_bytes(numByte: int) -> bytes:
+  """Generates and returns x random bytes"""
+  return os.urandom(numByte)
+
+def write_to_file(message: bytes, filename: str, mode='wb') -> int:
+  """write message to filename returns bytes written"""
+  BIB = 8  # bits in byte
+  
+  try:
+    with open(filename, mode) as file:
+      bytesWritten = file.write(message)
+  except OSError as e:
+    print(e)
+    bytesWritten = 0
+  finally:
+    return bytesWritten
+
+
+def read_from_file(filename: str, mode='r', bytes=-1)-> str:
+  message = ""
+  try:
+    with open(filename, mode) as file:
+      message = file.read(bytes)
+  except OSError as e:
+    print(e)
+  finally:
+    return message
+
+
+if __name__=="__main__":
+  message = "test message"
+  filename = "testFile.dat"
+  fileContent = read_from_file(filename)
+  numBytes = write_to_file(message, filename)
+  print(f'number of bytes written {numBytes}')
+  fileContent = read_from_file(filename)
+  print(fileContent)
