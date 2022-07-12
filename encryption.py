@@ -8,6 +8,7 @@
 """
 
 import os
+from tkinter import *
 from cryptography.hazmat.primitives import padding
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
 
@@ -74,19 +75,61 @@ def read_from_file(filename: str, mode='r', bytes=-1):
 
 
 def toy_read_write():
-  message = "test message"
-  filename = "testFile.dat"
-  fileContent = read_from_file(filename)
-  numBytes = write_to_file(message, filename)
-  print(f'number of bytes written {numBytes}')
-  fileContent = read_from_file(filename)
-  print(fileContent)
+    message = "test message"
+    filename = "testFile.dat"
+    fileContent = read_from_file(filename)
+    numBytes = write_to_file(message, filename)
+    print(f'number of bytes written {numBytes}')
+    fileContent = read_from_file(filename)
+    print(fileContent)
 
 # TODO: write padding function
 # TODO: write encryption function
 # TODO: write decryption function
-# TODO: write UI 
+# TODO: write UI
+
+
+fileContents = "File Content is Encrypted"
+
+def get_file_contents():
+  content = read_from_file("testFile.dat")
+  settingsContentLabel.config(text=content)
+  pass
+
+def change_file_settings():
+  pass
+
+def change_setting():
+  pass
+
+
+def destroy_read_button():
+  readFileButton.destroy()
+  pass
+
+settingsFile = "settings.dat"
+
+root = Tk()
+root.geometry("600x300")
+root.title("CS 5732 Project 2")
+
+key = StringVar(root)
+settingsValue = "File settings: "
+settingsLabel = Label(root, text=settingsValue)
+settingsContentLabel = Label(root, text="")
+readFileButton = Button(root, text="Read file settings", 
+                        command=get_file_contents)
+writeFileButton = Button(root, text="Change settings", 
+                        command=destroy_read_button)
+quitButton = Button(root, text="Quit", 
+                    command=root.destroy)
+
+settingsLabel.grid(row=0, column=0)
+settingsContentLabel.grid(row=0,column=1)
+readFileButton.grid(row=1, column=1)
+writeFileButton.grid(row=1, column=2)
+quitButton.grid(row=5, column=6)
 
 
 if __name__ == "__main__":
-  pass
+    root.mainloop()
