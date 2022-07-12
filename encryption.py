@@ -9,70 +9,71 @@
 
 import os
 from cryptography.hazmat.primitives import padding
-from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes 
+from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
+
 
 def encryption_toy():
-  """ Toy program that encodes/decodes a message in AES CBC mode.
-  
-      Code is pieced together from the cryptography library/ module 
-      documentation. 
-      Purpose is to get familiar with AES encryption/decryption API.
-  """
-  
-  
-  iv = os.urandom(16)
+    """ Toy program that encodes/decodes a message in AES CBC mode.
 
-  message = b'hello taco breath salad has the world burned down the wold is a scary palace'
+        Code is pieced together from the cryptography library/ module 
+        documentation. 
+        Purpose is to get familiar with AES encryption/decryption API.
+    """
 
-  cipher = Cipher(algorithms.AES(key), modes.CBC(iv) )
+    iv = os.urandom(16)
 
-  encrypter = cipher.encryptor()
-  padder = padding.PKCS7(128).padder()
-  padded_data = padder.update(message) + padder.finalize()
-  print(padded_data)
-  ciphertext = encrypter.update(padded_data) + encrypter.finalize()
-  print(ciphertext)
-  decyryptor = cipher.decryptor()
-  padded_data = decyryptor.update(ciphertext)
-  unpadder = padding.PKCS7(128).unpadder()
-  data = unpadder.update(padded_data) + unpadder.finalize()
-  print(data)
+    message = b'hello taco breath salad has the world burned down'
+
+    cipher = Cipher(algorithms.AES(key), modes.CBC(iv))
+
+    encrypter = cipher.encryptor()
+    padder = padding.PKCS7(128).padder()
+    padded_data = padder.update(message) + padder.finalize()
+    print(padded_data)
+    ciphertext = encrypter.update(padded_data) + encrypter.finalize()
+    print(ciphertext)
+    decyryptor = cipher.decryptor()
+    padded_data = decyryptor.update(ciphertext)
+    unpadder = padding.PKCS7(128).unpadder()
+    data = unpadder.update(padded_data) + unpadder.finalize()
+    print(data)
 
 
 def generate_random_bytes(numByte: int) -> bytes:
-  """Generates and returns x random bytes"""
-  return os.urandom(numByte)
+    """Generates and returns x random bytes"""
+    return os.urandom(numByte)
+
 
 def write_to_file(message: bytes, filename: str, mode='wb') -> int:
-  """write message to filename returns bytes written"""
-  if mode == 'wb':
-    message = message.encode()
-  try:
-    with open(filename, mode) as file:
-      bytesWritten = file.write(message)
-  except (OSError, TypeError) as e:
-    print(e)
-    bytesWritten = 0
-  
-  finally:
-    return bytesWritten
+    """write message to filename returns bytes written"""
+    if mode == 'wb':
+        message = message.encode()
+    try:
+        with open(filename, mode) as file:
+            bytesWritten = file.write(message)
+    except (OSError, TypeError) as e:
+        print(e)
+        bytesWritten = 0
+
+    finally:
+        return bytesWritten
 
 
 def read_from_file(filename: str, mode='r', bytes=-1):
-  """reads from file return based on file mode"""
-  message = ""
-  try:
-    with open(filename, mode) as file:
-      message = file.read(bytes)
-  except FileNotFoundError as e:
-    print(e)
-  except OSError as e:
-    print(e)
-  finally:
-    return message
+    """reads from file return based on file mode"""
+    message = ""
+    try:
+        with open(filename, mode) as file:
+            message = file.read(bytes)
+    except FileNotFoundError as e:
+        print(e)
+    except OSError as e:
+        print(e)
+    finally:
+        return message
 
 
-if __name__=="__main__":
+def toy_read_write():
   message = "test message"
   filename = "testFile.dat"
   fileContent = read_from_file(filename)
@@ -80,3 +81,12 @@ if __name__=="__main__":
   print(f'number of bytes written {numBytes}')
   fileContent = read_from_file(filename)
   print(fileContent)
+
+# TODO: write padding function
+# TODO: write encryption function
+# TODO: write decryption function
+# TODO: write UI 
+
+
+if __name__ == "__main__":
+  pass
