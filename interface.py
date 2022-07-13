@@ -39,16 +39,16 @@ def change_setting():
 
 
 def destroy_read_button():
-  readFileButton.destroy()
-  returnButton.grid(row=2, column=3)
+  readFileButton.pack_forget()
+  returnButton.pack()
   pass
 
 def return_read_button():
-  readFileButton.grid(row=1, column=1)
+  readFileButton.pack()
   pass
 
 def displayDestroyButton():
-  destroyButton.grid(row=2, column=2)
+  destroyButton.pack()
 
 settingsFile = "settings.dat"
 
@@ -66,16 +66,16 @@ destroyButton = Button(root, text="Destroy Read Button",
                         command=destroy_read_button)
 
 
-returnButton = Button(root, text="Change settings", 
+returnButton = Button(root, text="Return read button", 
                         command=return_read_button)
 
 
 
-fileTextLabel.grid(row=0, column=0)
-settingsContentLabel.grid(row=0,column=1)
-readFileButton.grid(row=1, column=1)
-writeFileButton.grid(row=1, column=2)
-quitButton.grid(row=5, column=6)
+fileTextLabel.pack()
+settingsContentLabel.pack()
+readFileButton.pack()
+writeFileButton.pack()
+quitButton.pack()
 
 
 if __name__ == "__main__":
