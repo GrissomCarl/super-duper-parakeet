@@ -19,25 +19,23 @@ root = Tk()
 root.geometry("600x300")
 root.title("CS 5732 Project 2")
 
-fileContents = "File Content is Encrypted"
 
-enterKey = "Enter the Key: "
-
-key = StringVar(root)
-
-
-# variables
+# text variables
 decryptButtonText = "Decrypt"
 writeButtonText = "Modify Settings"
 keyGenButtonText = "Generate Key"
+enterKeyText = "Enter the Key: "
+fileContents = "Settings: "
+# filename variable
 settingsFile = "settings.dat"
+
 
 # root variables
 key = StringVar(root)
 stringSetting = StringVar(root)
 
 # Labels 
-fileTextLabel = Label(root, text=fileTextLabelName)
+settingsTextLabel = Label(root, text=fileContents)
 settingsLabel = Label(root, text="")
 keyLabel = Label(root, text=enterKey)
 
@@ -54,7 +52,8 @@ stringEntry = Entry(root, textvariable=stringSetting)
 # placement
 keyLabel.grid(row=0,column=0)
 keyEntry.grid(row=0, column=1)
-
+settingsTextLabel.grid(row=1, column=0)
+# TODO: `settings content`
 
 quitButton.grid(row=4, column=4)
 
