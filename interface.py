@@ -8,7 +8,11 @@
 """
 
 from tkinter import *
-from encryption import read_from_file
+from supportFunction import read_from_file, write_to_file, generate_random_bytes
+from encryption import encryption_AES,\
+                      decryption_AES,\
+                      pad_message,\
+                      unpad_message
 
 
 root = Tk()
@@ -16,66 +20,67 @@ root.geometry("600x300")
 root.title("CS 5732 Project 2")
 
 fileContents = "File Content is Encrypted"
-fileTextLabelName = "File settings: "
+
 enterKey = "Enter the Key: "
 
 key = StringVar(root)
 
-def get_file_contents():
-  displayKeyInput()
-  content = read_from_file("testFile.dat")
-  settingsContentLabel.config(text=content)
-  pass
 
-def displayKeyInput():
-  keyLabel = Label(root, text=enterKey)
-  keyEntry = Entry(root, textvariable=key)
-
-def change_file_settings():
-  pass
-
-def change_setting():
-  pass
-
-
-def destroy_read_button():
-  readFileButton.pack_forget()
-  returnButton.pack()
-  pass
-
-def return_read_button():
-  readFileButton.pack()
-  pass
-
-def displayDestroyButton():
-  destroyButton.pack()
-
+# variables
+decryptButtonText = "Decrypt"
+writeButtonText = "Modify Settings"
+keyGenButtonText = "Generate Key"
 settingsFile = "settings.dat"
 
+# root variables
 key = StringVar(root)
+stringSetting = StringVar(root)
+
+# Labels 
 fileTextLabel = Label(root, text=fileTextLabelName)
-settingsContentLabel = Label(root, text="")
-readFileButton = Button(root, text="Read file settings", 
-                        command=get_file_contents)
-writeFileButton = Button(root, text="Change settings", 
-                        command=displayDestroyButton)
-quitButton = Button(root, text="Quit", 
-                    command=root.destroy)
-
-destroyButton = Button(root, text="Destroy Read Button", 
-                        command=destroy_read_button)
+settingsLabel = Label(root, text="")
+keyLabel = Label(root, text=enterKey)
 
 
-returnButton = Button(root, text="Return read button", 
-                        command=return_read_button)
+# Buttons
+decryptButton = Button(root, text= decryptButtonText, command=get_file_contents)
+writeButton = Button(root, text=writeButtonText, command=change_file_settings)
+quitButton = Button(root, text="Quit", command=root.destroy)
+
+# Entries
+keyEntry = Entry(root, textvariable=key)
+stringEntry = Entry(root, textvariable=stringSetting)
+
+# placement
+keyLabel.grid(row=0,column=0)
+keyEntry.grid(row=0, column=1)
+
+
+quitButton.grid(row=4, column=4)
+
+# Functions
+def get_file_contents():
+  key = keyEntry.get().hex().encode()
+  fileByteArray = bytearray(read_from_file(settingsFile, 'rb')) 
+  message = decryption_AES(fileByteArray[16:], key, fileByteArray[:15]) 
+  plaintext = unpad_message(message)
+  settingsContentLabel.config(text=plaintext)
+  pass
+
+def get_message():
+  return b'Secret message'
+
+def change_file_settings():
+  key = keyEntry.get().hex().encode()
+  iv = generate_random_bytes(IV)
+  plaintext = get_message()
+  ciphertext = encryption_AES(plaintext, key, iv)
+  message = iv + ciphertext
+  write_to_file(message, settingsFile, 'wb')
+  pass
 
 
 
-fileTextLabel.pack()
-settingsContentLabel.pack()
-readFileButton.pack()
-writeFileButton.pack()
-quitButton.pack()
 
 
 if __name__ == "__main__":
