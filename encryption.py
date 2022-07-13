@@ -42,46 +42,48 @@ def encryption_toy():
     data = unpadder.update(padded_data) + unpadder.finalize()
     print(data)
 
-def encryption_AES(plaintext, key, mode) -> bytes:
+def pad_message(message):
+    pad = padding.PKCS7(128).padder()
+    return pad.update(message) + pad.finalize()
+
+def unpad_message(message):
+    unPad = padding.PKCS7(128).unpadder()
+    return unPad.update(message) + unPad.finalize()
+
+
+def encryption_AES(plaintext: bytes, key: bytes, mode) -> bytes:
     """encrypts message with key in mode"""
     cipher = Cipher(algorithms.AES(key), mode)
     encrypt = cipher.encryptor()
-    pad = padding.PKCS7(128).padder()
-    message = plaintext.encode()
-    padded_data = pad.update(message) + pad.finalize()
-    ciphertext = encrypt.update(padded_data) + encrypt.finalize()
-    return ciphertext
+    return encrypt.update(plaintext) + encrypt.finalize()
+    
 
-def decryption_AES(cipherText, key, mode) -> bytes:
+def decryption_AES(cipherText: bytes, key: bytes, mode) -> bytes:
     """encrypts message with key in mode"""
     cipher = Cipher(algorithms.AES(key), mode)    
     decrypt = cipher.decryptor()
-    padded_data = decrypt.update(ciphertext) + decrypt.finalize()
-    unPad = padding.PKCS7(128).unpadder()
-    plaintext = unPad.update(padded_data) + unPad.finalize()
-
-    return plaintext
+    return decrypt.update(ciphertext) + decrypt.finalize()   
 
 # TODO: write padding function
-# TODO: write encryption function
-# TODO: write decryption function
 
 
 if __name__ == "__main__":
     filename = "encryptionReadWrite.dat"
-    plaintext = "The secret message!"
+    plaintext = "The secret message!".encode()
     key = generate_random_bytes(KEY_LENGTH)
     iv = generate_random_bytes(IV_LENGTH)
     mode = modes.CBC(iv)
 
-    ciphertext = encryption_AES(plaintext, key, mode)
+    paddedMessage = pad_message(plaintext)
+    ciphertext = encryption_AES(paddedMessage, key, mode)
     print(ciphertext.hex())
-
     write_to_file(ciphertext, filename, mode='wb')
-
     fileText = read_from_file(filename, mode='rb')
     print(fileText.hex())
-    print(decryption_AES(fileText, key, mode).decode())
+    message = decryption_AES(fileText, key, mode)
+    unpadMessage = unpad_message(message)
+
+    print(unpadMessage.decode())
 
 
 
