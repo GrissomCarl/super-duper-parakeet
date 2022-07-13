@@ -51,15 +51,17 @@ def unpad_message(message):
     return unPad.update(message) + unPad.finalize()
 
 
-def encryption_AES(plaintext: bytes, key: bytes, mode) -> bytes:
+def encryption_AES(plaintext: bytes, key: bytes, iv: bytes) -> bytes:
     """encrypts message with key in mode"""
+    mode = modes.CBC(iv)
     cipher = Cipher(algorithms.AES(key), mode)
     encrypt = cipher.encryptor()
     return encrypt.update(plaintext) + encrypt.finalize()
     
 
-def decryption_AES(cipherText: bytes, key: bytes, mode) -> bytes:
+def decryption_AES(cipherText: bytes, key: bytes, iv: bytes) -> bytes:
     """encrypts message with key in mode"""
+    mode = modes.CBC(iv)
     cipher = Cipher(algorithms.AES(key), mode)    
     decrypt = cipher.decryptor()
     return decrypt.update(ciphertext) + decrypt.finalize()   
