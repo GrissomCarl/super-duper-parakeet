@@ -7,80 +7,31 @@
 *
 """
 
-from tkinter import *
-from supportFunction import read_from_file, write_to_file, generate_random_bytes
-from encryption import encryption_AES,\
-                      decryption_AES,\
-                      pad_message,\
-                      unpad_message
 
+from interface_support import *
 
-root = Tk()
-root.geometry("600x300")
-root.title("CS 5732 Project 2")
-
-
-# text variables
-decryptButtonText = "Decrypt"
-writeButtonText = "Modify Settings"
-keyGenButtonText = "Generate Key"
-enterKeyText = "Enter the Key: "
-fileContents = "Settings: "
-# filename variable
-settingsFile = "settings.dat"
-
-
-# root variables
-key = StringVar(root)
-stringSetting = StringVar(root)
-
-# Labels 
-settingsTextLabel = Label(root, text=fileContents)
-settingsLabel = Label(root, text="")
-keyLabel = Label(root, text=enterKey)
-
-
-# Buttons
-decryptButton = Button(root, text= decryptButtonText, command=get_file_contents)
-writeButton = Button(root, text=writeButtonText, command=change_file_settings)
-quitButton = Button(root, text="Quit", command=root.destroy)
-
-# Entries
-keyEntry = Entry(root, textvariable=key)
-stringEntry = Entry(root, textvariable=stringSetting)
 
 # placement
-keyLabel.grid(row=0,column=0)
-keyEntry.grid(row=0, column=1)
-settingsTextLabel.grid(row=1, column=0)
-# TODO: `settings content`
+keyLabel.grid(row=0, column=0, pady=5, padx = 10)
+keyEntry.grid(row=0, column=1, columnspan=3, pady=5, padx = 10)
+settingsTextLabel.grid(row=2, column=0, pady=5, padx = 10)
+genKeyLabel.grid(row=7, column=1, columnspan=3, pady=0, padx = 10)
 
-quitButton.grid(row=4, column=4)
+stringSettingsLabel.grid(row=3, column=0, pady=5, padx = 10)
+intSettingsLabel.grid(row=4, column=0, pady=5, padx = 10)
+doubleSettingsLabel.grid(row=5, column=0, pady=5, padx = 10)
+stringSettingsEntry.grid(row= 3, column=1, pady=5, padx = 10)
+intSettingsEntry.grid(row= 4, column=1, pady=5, padx = 10)
+doubleSettingsEntry.grid(row= 5, column=1, pady=5, padx = 10)
 
-# Functions
-def get_file_contents():
-  key = keyEntry.get().hex().encode()
-  fileByteArray = bytearray(read_from_file(settingsFile, 'rb')) 
-  message = decryption_AES(fileByteArray[16:], key, fileByteArray[:15]) 
-  plaintext = unpad_message(message)
-  settingsContentLabel.config(text=plaintext)
-  pass
+keyGenButton.grid(row=7, column=0, pady=10, padx = 10)
+decryptButton.grid(row=6, column=0, pady=10, padx = 10)
+writeButton.grid(row=6, column=1, pady=10, padx = 10 )
+quitButton.grid(row=8, column=3, sticky=SE, pady=5, padx = 10)
 
-def get_message():
-  return b'Secret message'
+key.set('HEX Values')
 
-def change_file_settings():
-  key = keyEntry.get().hex().encode()
-  iv = generate_random_bytes(IV)
-  plaintext = get_message()
-  ciphertext = encryption_AES(plaintext, key, iv)
-  message = iv + ciphertext
-  write_to_file(message, settingsFile, 'wb')
-  pass
-
-
-
-
+cipherKey = '0x2b677c2feb15ba12863ced723bceac56'
 
 if __name__ == "__main__":
     root.mainloop()
