@@ -9,7 +9,6 @@
 import os
 
 
-
 def generate_random_bytes(numByte: int) -> bytes:
     """Generates and returns x random bytes"""
     return os.urandom(numByte)
@@ -20,7 +19,7 @@ def write_to_file(message, filename: str, mode='w') -> bool:
     noErrors = True
     try:
         with open(filename, mode) as file:
-          file.write(message)
+            file.write(message)
     except (OSError, TypeError) as e:
         print(e)
         noErrors = False
@@ -52,6 +51,5 @@ def toy_read_write():
     print(fileContent)
 
 
-
-if __name__=='__main__':
-  pass
+if __name__ == '__main__':
+    pass
