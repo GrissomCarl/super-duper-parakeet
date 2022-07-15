@@ -12,7 +12,7 @@ from cryptography.hazmat.primitives import padding
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
 
 
-KEY_LENGTH = 16
+KEY_LENGTH = 32
 IV_LENGTH = 16
 
 def encryption_toy():
