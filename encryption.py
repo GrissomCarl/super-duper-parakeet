@@ -7,12 +7,12 @@
 *
 """
 
-from supportFunction import generate_random_bytes, read_from_file, write_to_file
+from supportFunction import *
 from cryptography.hazmat.primitives import padding
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
 
 
-KEY_LENGTH = 32
+KEY_LENGTH = 16
 IV_LENGTH = 16
 
 def encryption_toy():
@@ -59,7 +59,7 @@ def encryption_AES(plaintext: bytes, key: bytes, iv: bytes) -> bytes:
     return encrypt.update(plaintext) + encrypt.finalize()
     
 
-def decryption_AES(cipherText: bytes, key: bytes, iv: bytes) -> bytes:
+def decryption_AES(ciphertext: bytes, key: bytes, iv: bytes) -> bytes:
     """encrypts message with key in mode"""
     mode = modes.CBC(iv)
     cipher = Cipher(algorithms.AES(key), mode)    
